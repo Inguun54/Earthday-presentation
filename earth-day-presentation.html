@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Earth Day 2026 Presentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Montserrat',sans-serif;background:#0f172a;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:16px}
+.pres{width:100%;max-width:1280px}
+.slide-wrap{position:relative;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border-radius:16px;overflow:hidden;display:none}
+.slide-wrap.active{display:block}
+.slide{position:absolute;inset:0;padding:clamp(20px,4%,48px) clamp(24px,5%,60px);display:flex;flex-direction:column}
+.float-icons{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.float-icons span{position:absolute;font-size:clamp(20px,3vw,38px);opacity:.12;animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+/* slide 1 */
+.badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;padding:8px 22px;border-radius:50px;font-size:clamp(11px,1.3vw,16px);font-weight:600;margin-bottom:clamp(8px,2%,20px);width:fit-content}
+.s1-title{font-size:clamp(32px,8vw,100px);font-weight:800;color:#fff;line-height:1;letter-spacing:-2px;margin-bottom:8px}
+.s1-title span{color:#10b981}
+.s1-sub{font-size:clamp(12px,1.8vw,26px);color:#e2e8f0;font-weight:300;margin-bottom:clamp(10px,3%,28px)}
+.stats-row{display:flex;gap:clamp(20px,5%,80px)}
+.stat-num{font-size:clamp(22px,4vw,44px);font-weight:800;color:#10b981}
+.stat-lbl{font-size:clamp(10px,1vw,14px);color:#94a3b8;text-transform:uppercase;letter-spacing:1px}
+.date-pill{margin-top:clamp(10px,2%,24px);display:inline-flex;align-items:center;gap:8px;background:rgba(15,23,42,.45);color:#cbd5e1;padding:6px 18px;border-radius:30px;font-size:clamp(11px,1.2vw,16px)}
+.btns{display:flex;gap:16px;margin-top:clamp(10px,2%,28px)}
+.btn{padding:10px 24px;border-radius:10px;font-weight:700;font-size:clamp(12px,1.3vw,17px);cursor:pointer;display:inline-flex;align-items:center;gap:8px;border:none}
+.btn-p{background:#10b981;color:#fff}
+.btn-s{background:rgba(15,23,42,.6);border:2px solid #fff;color:#fff}
+/* slide 2 */
+.s2-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:clamp(12px,2%,24px)}
+.s2-htitle{font-size:clamp(18px,3vw,36px);font-weight:700;color:#fff;letter-spacing:-0.5px}
+.s2-hsub{font-size:clamp(10px,1.2vw,15px);color:#94a3b8;margin-top:4px}
+.s2-date .big{font-size:clamp(18px,2.5vw,28px);font-weight:700;color:#fff;text-align:right}
+.s2-date .sm{font-size:clamp(10px,1vw,13px);color:#94a3b8;text-align:right}
+.s2-body{display:flex;gap:clamp(12px,2.5%,32px);flex:1;min-height:0}
+.left-panel{flex:1;background:rgba(15,23,42,.6);border-radius:12px;padding:clamp(12px,2%,24px);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;overflow:hidden}
+.left-panel h3{font-size:clamp(12px,1.4vw,17px);font-weight:600;color:#fff;margin-bottom:4px}
+.tline{border-left:3px solid #10b981;padding-left:clamp(10px,1.5%,18px);margin-top:clamp(8px,1.5%,16px);flex:1;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.titem{position:relative;padding-left:10px}
+.tdot{position:absolute;left:-20px;top:4px;width:10px;height:10px;border-radius:50%;background:#10b981;border:2px solid #0f172a}
+.tyear{font-size:clamp(10px,1.2vw,15px);font-weight:700;color:#10b981;margin-bottom:2px}
+.ttext{font-size:clamp(9px,1vw,13px);color:#e2e8f0;line-height:1.4}
+.right-panel{flex:1;display:flex;flex-direction:column;gap:clamp(8px,1.5%,16px)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1.2%,12px)}
+.stat-card{background:rgba(15,23,42,.6);border-radius:10px;padding:clamp(10px,1.5%,18px);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:10px}
+.sicon{width:clamp(32px,4vw,44px);height:clamp(32px,4vw,44px);border-radius:10px;background:rgba(16,185,129,.2);display:flex;align-items:center;justify-content:center;color:#10b981;font-size:clamp(14px,1.6vw,20px);flex-shrink:0}
+.snum{font-size:clamp(14px,2vw,22px);font-weight:700;color:#fff}
+.slbl{font-size:clamp(9px,1vw,12px);color:#94a3b8}
+.theme-banner{background:linear-gradient(135deg,#10b981,#059669);border-radius:10px;padding:clamp(10px,1.5%,18px) clamp(12px,2%,24px);display:flex;align-items:center;gap:14px}
+.tbig{font-size:clamp(24px,3vw,34px);color:#fff;flex-shrink:0}
+.theme-title{font-size:clamp(11px,1.3vw,16px);font-weight:700;color:#fff;margin-bottom:4px}
+.theme-desc{font-size:clamp(9px,1vw,13px);color:rgba(255,255,255,.9);line-height:1.4}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1%,10px)}
+.mitem{background:rgba(15,23,42,.4);border-radius:8px;padding:clamp(8px,1.2%,14px);border:1px solid rgba(255,255,255,.05)}
+.myear{font-size:clamp(9px,1vw,13px);font-weight:600;color:#10b981;margin-bottom:2px}
+.mtext{font-size:clamp(9px,1vw,12px);color:#e2e8f0}
+/* slide 3 */
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.5%,18px);flex:1;min-height:0}
+.acard{background:rgba(15,23,42,.6);border-radius:10px;padding:clamp(10px,1.5%,18px);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.cicon{width:clamp(30px,3.5vw,40px);height:clamp(30px,3.5vw,40px);border-radius:9px;background:rgba(16,185,129,.2);display:flex;align-items:center;justify-content:center;color:#10b981;font-size:clamp(12px,1.4vw,16px);flex-shrink:0}
+.ctitle{font-size:clamp(11px,1.2vw,15px);font-weight:700;color:#fff}
+.cdesc{font-size:clamp(9px,.95vw,13px);color:#94a3b8;line-height:1.4;margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.tag{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:20px;padding:3px 10px;font-size:clamp(8px,.85vw,11px);color:#10b981}
+.pbar{height:5px;background:rgba(255,255,255,.1);border-radius:3px;margin-bottom:6px}
+.pfill{height:100%;background:#10b981;border-radius:3px}
+.pstats{display:flex;gap:10px}
+.psv{font-size:clamp(13px,1.5vw,19px);font-weight:700;color:#fff}
+.psl{font-size:clamp(8px,.8vw,11px);color:#94a3b8;text-transform:uppercase;letter-spacing:.5px}
+/* nav */
+.nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px}
+.navbtn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 20px;cursor:pointer;font-size:14px;color:#fff;font-family:'Montserrat',sans-serif;transition:.2s}
+.navbtn:hover:not(:disabled){background:rgba(255,255,255,.15)}
+.navbtn:disabled{opacity:.3;cursor:default}
+.navdots{display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:.3s}
+.dot.on{background:#10b981;width:20px;border-radius:4px}
+.slide-counter{font-size:13px;color:#94a3b8;min-width:50px;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="pres">
+
+  <!-- SLIDE 1 -->
+  <div class="slide-wrap active" id="s1">
+    <div class="float-icons">
+      <span style="top:14%;left:9%;animation-delay:0s">🍃</span>
+      <span style="top:18%;right:13%;animation-delay:1s">🌍</span>
+      <span style="bottom:24%;left:13%;animation-delay:2s">🌲</span>
+      <span style="bottom:13%;right:19%;animation-delay:3s">♻️</span>
+    </div>
+    <div class="slide" style="justify-content:center;align-items:center;text-align:center">
+      <div class="badge">🌎 Earth Day 2026: Our Power, Our Planet</div>
+      <div class="s1-title"><span>Earth</span> Day</div>
+      <p class="s1-sub">Protecting Our Planet Through Collective Action</p>
+      <div class="stats-row" style="justify-content:center">
+        <div><div class="stat-num">1B+</div><div class="stat-lbl">People Mobilized</div></div>
+        <div><div class="stat-num">193</div><div class="stat-lbl">Countries</div></div>
+        <div><div class="stat-num">55</div><div class="stat-lbl">Years of Impact</div></div>
+      </div>
+      <div class="date-pill">📅 April 22, 2026 · Global actions start April 18th</div>
+      <div class="btns">
+        <div class="btn btn-p">🤝 Take Action</div>
+        <div class="btn btn-s">ℹ️ Learn More</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="slide-wrap" id="s2">
+    <div class="slide">
+      <div class="s2-header">
+        <div>
+          <div class="s2-htitle">Earth Day History &amp; Significance</div>
+          <div class="s2-hsub">From 1970 to today: a movement that changed the world</div>
+        </div>
+        <div class="s2-date">
+          <div class="big">April 22</div>
+          <div class="sm">1970 – Present</div>
+        </div>
+      </div>
+      <div class="s2-body">
+        <div class="left-panel">
+          <h3>Timeline of key events</h3>
+          <div class="tline">
+            <div class="titem"><div class="tdot"></div><div class="tyear">1970</div><div class="ttext">First Earth Day — 20 million Americans join environmental teach-ins, sparking the modern movement</div></div>
+            <div class="titem"><div class="tdot"></div><div class="tyear">1970</div><div class="ttext">EPA established to protect human health and safeguard the natural environment</div></div>
+            <div class="titem"><div class="tdot"></div><div class="tyear">1972</div><div class="ttext">Clean Water Act passed — landmark legislation to control water pollution</div></div>
+            <div class="titem"><div class="tdot"></div><div class="tyear">1990</div><div class="ttext">Earth Day goes global — 200 million people in 140 nations participate</div></div>
+            <div class="titem"><div class="tdot"></div><div class="tyear">2016</div><div class="ttext">175 countries sign the Paris Agreement on Earth Day</div></div>
+            <div class="titem"><div class="tdot"></div><div class="tyear">2026</div><div class="ttext">Our Power, Our Planet — community-driven environmental action</div></div>
+          </div>
+        </div>
+        <div class="right-panel">
+          <div class="stat-grid">
+            <div class="stat-card"><div class="sicon"><i class="fas fa-users"></i></div><div><div class="snum">1B+</div><div class="slbl">People mobilized</div></div></div>
+            <div class="stat-card"><div class="sicon"><i class="fas fa-globe"></i></div><div><div class="snum">193</div><div class="slbl">Countries</div></div></div>
+            <div class="stat-card"><div class="sicon"><i class="fas fa-calendar-alt"></i></div><div><div class="snum">55</div><div class="slbl">Years of impact</div></div></div>
+            <div class="stat-card"><div class="sicon"><i class="fas fa-tree"></i></div><div><div class="snum">10K+</div><div class="slbl">Events in 2026</div></div></div>
+          </div>
+          <div class="theme-banner">
+            <div class="tbig">🌎</div>
+            <div><div class="theme-title">2026 Theme: Our Power, Our Planet</div><div class="theme-desc">Environmental progress is sustained by daily actions of communities worldwide — not by any single administration</div></div>
+          </div>
+          <div class="mgrid">
+            <div class="mitem"><div class="myear">1970</div><div class="mtext">First Earth Day — 20M participants</div></div>
+            <div class="mitem"><div class="myear">1990</div><div class="mtext">Goes global — 200M people</div></div>
+            <div class="mitem"><div class="myear">2016</div><div class="mtext">Paris Agreement signed</div></div>
+            <div class="mitem"><div class="myear">2026</div><div class="mtext">Our Power, Our Planet</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="slide-wrap" id="s3">
+    <div class="slide">
+      <div style="margin-bottom:clamp(12px,2%,22px)">
+        <div class="s2-htitle">How to Reduce Pollution</div>
+        <div class="s2-hsub">Practical actions you can take today to protect our planet</div>
+      </div>
+      <div class="card-grid">
+        <div class="acard">
+          <div><div class="ch"><div class="cicon"><i class="fas fa-shopping-bag"></i></div><div class="ctitle">Reduce Single-Use Plastics</div></div>
+          <div class="cdesc">Replace disposable items with reusable alternatives to cut plastic waste.</div>
+          <div class="tags"><span class="tag">Own bags</span><span class="tag">Reusable bottles</span><span class="tag">No straws</span><span class="tag">Glass containers</span></div></div>
+          <div><div class="pbar"><div class="pfill" style="width:75%"></div></div><div class="pstats"><div><div class="psv">75%</div><div class="psl">Reduction</div></div><div><div class="psv">50M</div><div class="psl">Tons saved</div></div></div></div>
+        </div>
+        <div class="acard">
+          <div><div class="ch"><div class="cicon"><i class="fas fa-bolt"></i></div><div class="ctitle">Conserve Energy</div></div>
+          <div class="cdesc">Switch to efficient appliances and cut electricity consumption.</div>
+          <div class="tags"><span class="tag">LED bulbs</span><span class="tag">Smart thermostat</span><span class="tag">Unplug devices</span><span class="tag">Energy audit</span></div></div>
+          <div><div class="pbar"><div class="pfill" style="width:65%"></div></div><div class="pstats"><div><div class="psv">65%</div><div class="psl">Efficiency</div></div><div><div class="psv">30%</div><div class="psl">Savings</div></div></div></div>
+        </div>
+        <div class="acard">
+          <div><div class="ch"><div class="cicon"><i class="fas fa-bicycle"></i></div><div class="ctitle">Sustainable Transport</div></div>
+          <div class="cdesc">Choose eco-friendly transport options to reduce carbon emissions.</div>
+          <div class="tags"><span class="tag">Walk or bike</span><span class="tag">Public transit</span><span class="tag">Carpool</span><span class="tag">EVs</span></div></div>
+          <div><div class="pbar"><div class="pfill" style="width:80%"></div></div><div class="pstats"><div><div class="psv">80%</div><div class="psl">Reduction</div></div><div><div class="psv">2.5T</div><div class="psl">CO₂ saved</div></div></div></div>
+        </div>
+        <div class="acard">
+          <div><div class="ch"><div class="cicon"><i class="fas fa-tint"></i></div><div class="ctitle">Water Conservation</div></div>
+          <div class="cdesc">Fix leaks and use water-efficient fixtures to reduce waste.</div>
+          <div class="tags"><span class="tag">Fix leaks</span><span class="tag">Low-flow fixtures</span><span class="tag">Short showers</span><span class="tag">Rainwater</span></div></div>
+          <div><div class="pbar"><div class="pfill" style="width:55%"></div></div><div class="pstats"><div><div class="psv">55%</div><div class="psl">Saved</div></div><div><div class="psv">40%</div><div class="psl">Reduction</div></div></div></div>
+        </div>
+        <div class="acard">
+          <div><div class="ch"><div class="cicon"><i class="fas fa-recycle"></i></div><div class="ctitle">Waste Management</div></div>
+          <div class="cdesc">Sort and recycle properly to minimize landfill waste.</div>
+          <div class="tags"><span class="tag">Recycle</span><span class="tag">Compost</span><span class="tag">Less packaging</span><span class="tag">Buy secondhand</span></div></div>
+          <div><div class="pbar"><div class="pfill" style="width:70%"></div></div><div class="pstats"><div><div class="psv">70%</div><div class="psl">Recycled</div></div><div><div class="psv">60%</div><div class="psl">Diverted</div></div></div></div>
+        </div>
+        <div class="acard">
+          <div><div class="ch"><div class="cicon"><i class="fas fa-users"></i></div><div class="ctitle">Community Action</div></div>
+          <div class="cdesc">Join local initiatives and advocate for environmental policies.</div>
+          <div class="tags"><span class="tag">Cleanups</span><span class="tag">Tree planting</span><span class="tag">Advocate</span><span class="tag">Educate</span></div></div>
+          <div><div class="pbar"><div class="pfill" style="width:85%"></div></div><div class="pstats"><div><div class="psv">85%</div><div class="psl">Engagement</div></div><div><div class="psv">10K+</div><div class="psl">Events</div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav">
+    <button class="navbtn" id="prev" onclick="go(-1)" disabled>← Prev</button>
+    <div class="navdots">
+      <div class="dot on" onclick="goTo(0)"></div>
+      <div class="dot" onclick="goTo(1)"></div>
+      <div class="dot" onclick="goTo(2)"></div>
+    </div>
+    <span class="slide-counter" id="ctr">1 / 3</span>
+    <button class="navbtn" id="next" onclick="go(1)">Next →</button>
+  </div>
+
+</div>
+
+<script>
+let cur = 0;
+const slides = ['s1','s2','s3'];
+const dots = document.querySelectorAll('.dot');
+function goTo(i) {
+  document.getElementById(slides[cur]).classList.remove('active');
+  dots[cur].classList.remove('on');
+  cur = i;
+  document.getElementById(slides[cur]).classList.add('active');
+  dots[cur].classList.add('on');
+  document.getElementById('ctr').textContent = (cur+1) + ' / ' + slides.length;
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').disabled = cur === slides.length - 1;
+}
+function go(d) { goTo(Math.max(0, Math.min(slides.length - 1, cur + d))); }
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') go(1);
+  if (e.key === 'ArrowLeft') go(-1);
+});
+</script>
+</body>
+</html>
